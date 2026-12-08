@@ -58,13 +58,13 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 			}
 		else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
 			
-			ship.move(-5);
+			ship.setDir(-5);
  
 		    // insert code to handle press of left arrow
 
 		} else if ( e.getKeyCode() == KeyEvent.VK_RIGHT ) {
 			
-			ship.move(5);
+			ship.setDir(5);
 			
 			// insert code to handle press of right arrow			
         }
@@ -76,7 +76,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		keyDown = false;
 		if (e.getKeyCode() == KeyEvent.VK_LEFT || 
                     e.getKeyCode() == KeyEvent.VK_RIGHT ) {
-			ship.move(0);
+			ship.setDir(0);
 		    // insert code to handle key release (optional stopping of base)
 		}
 	}

@@ -31,8 +31,8 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		*/
 		FilledRect background = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
 		background.setColor(Color.BLACK);
-		
-		InvadersGroup invaders = new InvadersGroup(2,2,canvas);
+		Image invaderImage = getImage("invader1.png");
+		InvadersGroup invaders = new InvadersGroup(invaderImage,8,6,canvas);
 		
 		Image shipImage = getImage("ship.png");
 		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, canvas);

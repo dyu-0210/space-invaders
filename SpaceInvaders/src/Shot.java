@@ -1,7 +1,7 @@
 import java.awt.Color;
 
 import objectdraw.*;
-
+//qwergwerger
 public class Shot extends ActiveObject {
 	private FilledRect s;
 	private boolean fromShip;

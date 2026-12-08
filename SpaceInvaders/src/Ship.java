@@ -8,6 +8,8 @@ public class Ship extends ActiveObject implements Shootable {
 	private DrawingCanvas canvas;
 	private Shot shot;
 	
+	private double dir;
+	
 	
 	public Ship(Image i, double width, double height, DrawingCanvas canvas) {
 		
@@ -18,10 +20,11 @@ public class Ship extends ActiveObject implements Shootable {
 	}
 	
 	public Location move(double x) {
+		dir = x;
 		if(alive) {
-			if(ship.getX() + x < 0) {
+			if(ship.getX() + x + ship.getWidth() < 0) {
 				ship.move(-ship.getX(), 0);
-			} else if(ship.getX() + x > canvas.getWidth()) {
+			} else if(ship.getX() + x -ship.getWidth() > canvas.getWidth()) {
 				ship.move(canvas.getWidth()-ship.getX()-ship.getWidth(), 0);
 			} else {
 				ship.move(x, 0);
@@ -50,7 +53,9 @@ public class Ship extends ActiveObject implements Shootable {
 	
 	public void run() {
 		while(alive) {
-			
+			ship.move(dir, 0);
+			ship.sendToFront();
+			pause(2);
 		}
 	}
 }

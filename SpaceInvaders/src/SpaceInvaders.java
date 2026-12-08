@@ -76,6 +76,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		keyDown = false;
 		if (e.getKeyCode() == KeyEvent.VK_LEFT || 
                     e.getKeyCode() == KeyEvent.VK_RIGHT ) {
+			ship.move(0);
 		    // insert code to handle key release (optional stopping of base)
 		}
 	}

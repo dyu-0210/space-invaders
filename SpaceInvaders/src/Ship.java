@@ -20,7 +20,6 @@ public class Ship extends ActiveObject implements Shootable {
 	}
 	
 	public Location move(double x) {
-		dir = x;
 		if(alive) {
 			if(ship.getX() + x + ship.getWidth() > 0) {
 				System.out.print("a");
@@ -28,8 +27,18 @@ public class Ship extends ActiveObject implements Shootable {
 			} else if(ship.getX() + x -ship.getWidth() < canvas.getWidth()) {
 				ship.move(canvas.getWidth()-ship.getX()-ship.getWidth(), 0);
 			}
+			if((ship.getX() + x >= 0) && (ship.getX() + x <= canvas.getWidth()-ship.getWidth())) {
+				
+				System.out.println(ship.getX()+x);
+				ship.move(x,0);
+				
+			}
 		}
 		return ship.getLocation();
+	}
+	
+	public void setDir(double dir) {
+		this.dir = dir;
 	}
 	
 	public Location getLocation() {
@@ -52,7 +61,7 @@ public class Ship extends ActiveObject implements Shootable {
 	
 	public void run() {
 		while(alive) {
-			ship.move(dir, 0);
+			move(dir);
 			ship.sendToFront();
 			pause(2);
 		}

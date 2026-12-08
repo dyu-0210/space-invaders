@@ -6,6 +6,7 @@ public class Invader {
 	private VisibleImage invader;
 	private boolean alive = true;
 	private DrawingCanvas canvas;
+	private double dir;
 	
 	
 	public Invader(Image i, double x, double y, double width, double height, DrawingCanvas canvas) {
@@ -16,8 +17,23 @@ public class Invader {
 	}
 	
 	public Location move(double x) {
-		invader.move(x, 0);
+		if(alive) {
+			if((invader.getX() + x >= 0) && (invader.getX() + x <= canvas.getWidth()-invader.getWidth())) {
+		
+				invader.move(x,0);
+				
+			} else {
+				
+				// NEED TO FIX WHEN THE INVADERS HIT THE WALL
+				
+				invader.move(-x, 0);
+			}
+		}
 		return invader.getLocation();
+	}
+	
+	public void setDir(double dir) {
+		this.dir = dir;
 	}
 	
 	public void getHit() {

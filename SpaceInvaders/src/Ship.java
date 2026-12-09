@@ -22,7 +22,8 @@ public class Ship extends ActiveObject implements Shootable {
 	public Location move(double x) {
 		if(alive) {
 			if((ship.getX() + x >= 0) && (ship.getX() + x <= canvas.getWidth()-ship.getWidth())) {
-		
+				
+
 				ship.move(x,0);
 				
 			} 
@@ -47,16 +48,14 @@ public class Ship extends ActiveObject implements Shootable {
 	}
 	
 	public void shoot() {
-		/* finish 
-		 * 
-		 */
+		shot = new Shot(ship.getX() + 0.5 * ship.getWidth(), ship.getY(), 3, 17, true, canvas);
 	}
 	
 	public void run() {
 		while(alive) {
 			move(dir);
 			ship.sendToFront();
-			pause(2);
+			pause(10);
 		}
 	}
 }

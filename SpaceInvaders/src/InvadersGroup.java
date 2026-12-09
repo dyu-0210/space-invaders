@@ -27,7 +27,7 @@ public class InvadersGroup extends ActiveObject {
 	}
 	
 	public void moveInvader(Invader i) {
-		i.move(20);
+		i.move(50);
 	}
 	
 	public void run() {

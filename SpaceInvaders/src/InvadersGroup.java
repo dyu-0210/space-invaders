@@ -7,6 +7,7 @@ public class InvadersGroup extends ActiveObject {
 	private int rows;
 	private int cols;
 	private int size = 40;
+	private int count = 1;
 
 	Invader[][] invaders;
 	
@@ -20,7 +21,7 @@ public class InvadersGroup extends ActiveObject {
 			for(int j = 0; j<cols; j++) {
 				int choice = (int) (Math.random() * 7 + 0.5);
 				String imageName = "invader" + choice + ".png";
-				invaders[e][j] = new Invader(i,50*e,50*j,size,size,canvas);
+				invaders[e][j] = new Invader(i,(size+5)*e,(size+5)*j,size,size,canvas);
 			}
 		}
 		
@@ -28,8 +29,8 @@ public class InvadersGroup extends ActiveObject {
 	}
 	
 	public void moveInvader(Invader i) {
+		i.move(size+4, count);
 		
-		i.move(size);
 	}
 	
 	public void run() {
@@ -39,7 +40,8 @@ public class InvadersGroup extends ActiveObject {
 					moveInvader(invaders[i][j]);
 				}
 			}
-			pause(1000);
+			count++;
+			pause(750);
 		}
 	}
 	

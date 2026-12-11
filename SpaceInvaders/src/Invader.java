@@ -16,17 +16,16 @@ public class Invader {
 		
 	}
 	
-	public Location move(double x) {
+	public Location move(double x, int y) {
 		if(alive) {
-			if((invader.getX() + x >= 0) && (invader.getX() + x <= canvas.getWidth()-invader.getWidth())) {
-		
-				invader.move(x,0);
-				
+			if(y%10 != 0) {
+				if((y/10)%2 == 0) {
+					invader.move(x, 0);
+				} else {
+					invader.move(-x, 0);
+				}
 			} else {
-				
-				// NEED TO FIX WHEN THE INVADERS HIT THE WALL
-				
-				invader.move(-x, 0);
+				invader.move(0, x);
 			}
 		}
 		return invader.getLocation();

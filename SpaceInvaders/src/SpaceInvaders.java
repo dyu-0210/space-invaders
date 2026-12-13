@@ -31,11 +31,11 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		*/
 		FilledRect background = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
 		background.setColor(Color.BLACK);
-		Image[] invaderImage1 = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
-		InvadersGroup invaders = new InvadersGroup(invaderImage1,9,7,canvas);
+		Image[] invaderImages = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
+		InvadersGroup invaders = new InvadersGroup(invaderImages,7,9,canvas);
 		
 		Image shipImage = getImage("ship.png");
-		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, canvas);
+		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, invaders, canvas);
 			
 		requestFocus();
 		addKeyListener(this);
@@ -45,6 +45,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 
 	
 	public void onMouseClick(Location l) {
+		//to-do: (re)start the game
 	}
 	
 	
@@ -71,11 +72,9 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	}
 
 	// Remember that the key is no longer down.
-	public void keyReleased(KeyEvent e)
-	{
+	public void keyReleased(KeyEvent e) {
 		keyDown = false;
-		if (e.getKeyCode() == KeyEvent.VK_LEFT || 
-                    e.getKeyCode() == KeyEvent.VK_RIGHT ) {
+		if (e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_RIGHT ) {
 			ship.setDir(0);
 		    // insert code to handle key release (optional stopping of base)
 		}

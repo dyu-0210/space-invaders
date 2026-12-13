@@ -12,6 +12,7 @@ public class InvadersGroup extends ActiveObject {
 	private int shotHeight = 17;
 
 	Invader[][] invaders;
+	private Ship ship;
 	
 	public InvadersGroup(Image[] images, int rows, int cols, DrawingCanvas canvas) {
 		this.canvas = canvas;
@@ -49,8 +50,11 @@ public class InvadersGroup extends ActiveObject {
 		return null;
 	}
 	
+	public void provideShip(Ship ship) {
+		this.ship = ship;
+	}
 	public void shoot(Invader i) {
-		Shot shot = new Shot(i.getLocation().getX() + 0.5 * size, i.getLocation().getY(), shotWidth, shotHeight, false, null, null, canvas);
+		Shot shot = new Shot(i.getLocation().getX() + 0.5 * size, i.getLocation().getY(), shotWidth, shotHeight, false, this, ship, canvas);
 	}
 	
 	public boolean checkCol(int row, int col) {
@@ -64,7 +68,7 @@ public class InvadersGroup extends ActiveObject {
 	
 	public void run() {
 		while(true) {
-			for(int i = 0; i < rows; i ++) {
+			for(int i = 0; i < rows; i ++) {	
 				for(int j = 0; j < cols; j++) {
 					moveInvader(invaders[i][j]);
 					double chance = Math.random();

@@ -11,16 +11,17 @@ public class Shot extends ActiveObject {
 	private double x;
 	private double y;
 	
-	public VisibleImage ship;
+	private Ship ship;
 	
 	public Shot(double x, double y,
 			double width, double height,
-			boolean fromShip, InvadersGroup invaders, VisibleImage ship,
+			boolean fromShip, InvadersGroup invaders, Ship ship,
 			DrawingCanvas canvas) {
 		this.height = height;
 		this.width = width;
 		this.invaders = invaders;
 		this.fromShip = fromShip;
+		this.ship = ship;
 		this.x = x;
 		this.y = y;
 		this.ship = ship;
@@ -56,6 +57,12 @@ public class Shot extends ActiveObject {
 			} else {
 				s.move(0, 10);
 				y += 10;
+				if(ship.overlaps(this)) {
+					ship.getHit();
+					s.removeFromCanvas();
+				}
+				
+				
 				//to-do: make the alien shots able to hit the ship
 			}
 			

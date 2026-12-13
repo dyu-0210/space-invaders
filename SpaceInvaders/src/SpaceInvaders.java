@@ -36,6 +36,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		
 		Image shipImage = getImage("ship.png");
 		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, invaders, canvas);
+		invaders.provideShip(ship);
 			
 		requestFocus();
 		addKeyListener(this);
@@ -50,31 +51,32 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	
 	
 	// Handle the arrow keys by telling the ship to go in the direction of the arrow.
-	public void keyTyped(KeyEvent e)
-	{
-		if ( e.getKeyCode() == KeyEvent.VK_SPACE || 
-				 e.getKeyCode() == KeyEvent.VK_UP ) {
-	       ship.shoot();
-			    // insert code to handle press of up arrow or space bar
-			}
-		else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
-			
-			ship.setDir(-5);
- 
-		    // insert code to handle press of left arrow
+	public void keyTyped(KeyEvent e) {
+		if(ship.checkAlive()) {
+			if ( e.getKeyCode() == KeyEvent.VK_SPACE || 
+					 e.getKeyCode() == KeyEvent.VK_UP ) {
+		       ship.shoot();
+				    // insert code to handle press of up arrow or space bar
+				}
+			else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
+				
+				ship.setDir(-5);
+	 
+			    // insert code to handle press of left arrow
 
-		} else if ( e.getKeyCode() == KeyEvent.VK_RIGHT ) {
-			
-			ship.setDir(5);
-			
-			// insert code to handle press of right arrow			
-        }
+			} else if ( e.getKeyCode() == KeyEvent.VK_RIGHT ) {
+				
+				ship.setDir(5);
+				
+				// insert code to handle press of right arrow			
+	        }
+		}
 	}
 
 	// Remember that the key is no longer down.
 	public void keyReleased(KeyEvent e) {
 		keyDown = false;
-		if (e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_RIGHT ) {
+		if ((e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_RIGHT) && ship.checkAlive()) {
 			ship.setDir(0);
 		    // insert code to handle key release (optional stopping of base)
 		}

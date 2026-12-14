@@ -22,7 +22,6 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	private Text caption;
 	private FilledRect black;
 	
-	private boolean gameOver;
 	
 
 	// remember whether a key is currently depressed
@@ -66,17 +65,18 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		addKeyListener(this);
 		canvas.addKeyListener(this);
 		
-		gameOver = false;
-		
 		if(invaders.getNumAlive() == 0) {
-			gameOver = true;
+			running = true;
 		}
 	}
 	
 
 	
 	public void onMouseClick(Location l) {
-		begin();
+		if(!running) {
+			canvas.clear();
+			begin();
+		}
 	}
 	
 	

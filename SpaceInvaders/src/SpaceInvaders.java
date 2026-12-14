@@ -13,7 +13,16 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	private static final int SHIP_WIDTH = 50;
 	private static final int SHIP_HEIGHT = 50;
 	
+	private boolean running;
+	
+	private InvadersGroup invaders;
+	
 	private Ship ship;
+	private Text t;
+	private Text caption;
+	private FilledRect black;
+	
+	private boolean gameOver;
 	
 
 	// remember whether a key is currently depressed
@@ -31,21 +40,43 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		*/
 		FilledRect background = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
 		background.setColor(Color.BLACK);
-		Image[] invaderImages = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
-		InvadersGroup invaders = new InvadersGroup(invaderImages,7,9,canvas);
+		
+		FilledRect black = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
+		black.setColor(Color.BLACK);
+		black.hide();
+		
+		
+		Image[] invaderImage1 = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
+		invaders = new InvadersGroup(invaderImage1,9,7,canvas);
+		running = false;
 		
 		Image shipImage = getImage("ship.png");
-		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, invaders, canvas);
-			
+		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, canvas);
+		t = new Text("", 300,300,canvas); //either game over or you won
+		t.setFontSize(50);
+		
+		caption = new Text("click to start game", 300, 300+50, canvas);
+		caption.setFontSize(30);
+		
+		t.setColor(Color.RED);
+		t.hide();
+		caption.setColor(Color.BLACK);
+		
 		requestFocus();
 		addKeyListener(this);
 		canvas.addKeyListener(this);
+		
+		gameOver = false;
+		
+		if(invaders.getNumAlive() == 0) {
+			gameOver = true;
+		}
 	}
 	
 
 	
 	public void onMouseClick(Location l) {
-		//to-do: (re)start the game
+		begin();
 	}
 	
 	
@@ -72,9 +103,11 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	}
 
 	// Remember that the key is no longer down.
-	public void keyReleased(KeyEvent e) {
+	public void keyReleased(KeyEvent e)
+	{
 		keyDown = false;
-		if (e.getKeyCode() == KeyEvent.VK_LEFT || e.getKeyCode() == KeyEvent.VK_RIGHT ) {
+		if (e.getKeyCode() == KeyEvent.VK_LEFT || 
+                    e.getKeyCode() == KeyEvent.VK_RIGHT ) {
 			ship.setDir(0);
 		    // insert code to handle key release (optional stopping of base)
 		}
@@ -89,6 +122,20 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		}
 
 		keyDown = true;
+	}
+	
+	public void gameOver() {
+		if(running) {
+			running = false;
+			black.show();
+			if(invaders.getNumAlive() > 0) {
+				t.show();
+				t.setText("YOU LOST. CLICK TO RESTART.");
+			} else {
+				t.show();
+				t.setText("YOU WON. CLICK TO RESTART.");
+			}
+		}
 	}
 	
     public static void main(String[] args) { 

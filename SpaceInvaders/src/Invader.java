@@ -10,6 +10,7 @@ public class Invader {
 	
 	
 	public Invader(Image i, double x, double y, double width, double height, DrawingCanvas canvas) {
+		
 		this.canvas = canvas;
 		invader = new VisibleImage(i, x, y, width, height, canvas);
 		
@@ -45,6 +46,10 @@ public class Invader {
 	
 	public boolean checkAlive() {
 		return alive;
+	}
+	
+	public int getNumAlive() {
+		return 5;
 	}
 
 }

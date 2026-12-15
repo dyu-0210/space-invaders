@@ -82,23 +82,25 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	// Handle the arrow keys by telling the ship to go in the direction of the arrow.
 	public void keyTyped(KeyEvent e)
 	{
-		if ( e.getKeyCode() == KeyEvent.VK_SPACE ||
-				 e.getKeyCode() == KeyEvent.VK_UP ) {
-	       ship.shoot();
-			    // insert code to handle press of up arrow or space bar
-			}
-		else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
-			
-			ship.setDir(-5);
+		if(ship.checkAlive()) {
+			if ( e.getKeyCode() == KeyEvent.VK_SPACE ||
+					 e.getKeyCode() == KeyEvent.VK_UP ) {
+		       ship.shoot();
+				    // insert code to handle press of up arrow or space bar
+				}
+			else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
+				
+				ship.setDir(-5);
 
-		    // insert code to handle press of left arrow
+			    // insert code to handle press of left arrow
 
-		} else if ( e.getKeyCode() == KeyEvent.VK_RIGHT ) {
-			
-			ship.setDir(5);
-			
-			// insert code to handle press of right arrow			
-        }
+			} else if ( e.getKeyCode() == KeyEvent.VK_RIGHT ) {
+				
+				ship.setDir(5);
+				
+				// insert code to handle press of right arrow			
+	        }
+		}
 	}
 
 	// Remember that the key is no longer down.

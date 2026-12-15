@@ -58,7 +58,7 @@ public class Shot extends ActiveObject {
 				s.move(0, 10);
 				y += 10;
 				
-				if(ship.overlaps(this)) {
+				if(ship != null && ship.overlaps(this)) {
 					ship.getHit();
 					s.removeFromCanvas();
 				}

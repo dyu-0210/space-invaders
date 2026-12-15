@@ -22,7 +22,6 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	private Text caption;
 	private FilledRect black;
 	
-	
 
 	// remember whether a key is currently depressed
 	private boolean keyDown;
@@ -40,14 +39,14 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		FilledRect background = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
 		background.setColor(Color.BLACK);
 		
-		FilledRect black = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
+		black = new FilledRect(0,0,WIDTH, HEIGHT, canvas);
 		black.setColor(Color.BLACK);
 		black.hide();
 		
 		
 		Image[] invaderImage1 = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
 		invaders = new InvadersGroup(invaderImage1,9,7,canvas);
-		running = false;
+		running = true;
 		
 		Image shipImage = getImage("ship.png");
 		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, canvas);
@@ -55,7 +54,9 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		t.setFontSize(50);
 		
 		caption = new Text("click to start game", 300, 300+50, canvas);
+		caption.setColor(Color.WHITE);
 		caption.setFontSize(30);
+		caption.hide();
 		
 		t.setColor(Color.RED);
 		t.hide();
@@ -65,9 +66,6 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		addKeyListener(this);
 		canvas.addKeyListener(this);
 		
-		if(invaders.getNumAlive() == 0) {
-			running = true;
-		}
 	}
 	
 
@@ -116,6 +114,10 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	// Handle the pressing of the key the same as typing.
 	public void keyPressed(KeyEvent e)
 	{
+		if(running && invaders.getNumAlive() == 0) {
+			gameOver();
+			return;
+		}
 		if (!keyDown)
 		{
 			keyTyped(e);
@@ -128,13 +130,19 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		if(running) {
 			running = false;
 			black.show();
+			black.sendToFront();
+			
 			if(invaders.getNumAlive() > 0) {
-				t.show();
-				t.setText("YOU LOST. CLICK TO RESTART.");
+				t.setText("YOU LOST. score: " + invaders.getNumAlive() + "/" + invaders.getNumInvaders());
 			} else {
-				t.show();
-				t.setText("YOU WON. CLICK TO RESTART.");
+				t.setText("YOU WON.");
 			}
+			caption.setText("click to restart");
+			
+			t.show();
+			t.sendToFront();
+			caption.show();
+			caption.sendToFront();
 		}
 	}
 	

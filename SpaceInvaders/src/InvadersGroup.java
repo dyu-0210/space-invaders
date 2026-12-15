@@ -42,6 +42,10 @@ public class InvadersGroup extends ActiveObject {
 		return true;
 	}
 	
+	public int getNumInvaders() {
+		return rows*cols;
+	}
+	
 	public int getNumAlive() {
 		int alive = 0;
 		for(int i = 0; i < rows; i++) {

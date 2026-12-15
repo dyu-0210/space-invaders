@@ -57,11 +57,11 @@ public class Shot extends ActiveObject {
 			} else {
 				s.move(0, 10);
 				y += 10;
+				
 				if(ship.overlaps(this)) {
 					ship.getHit();
 					s.removeFromCanvas();
 				}
-				
 				
 				//to-do: make the alien shots able to hit the ship
 			}

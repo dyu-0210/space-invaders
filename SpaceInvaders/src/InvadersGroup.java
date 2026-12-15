@@ -49,12 +49,26 @@ public class InvadersGroup extends ActiveObject {
 		}
 		return null;
 	}
-	
+	public int getNumInvaders() {
+		return rows*cols;
+	}
+
+	public int getNumAlive() {
+		int alive = 0;
+		for(int i = 0; i < rows; i++) {
+			for(int j = 0; j < cols; j++) {
+				if(invaders[i][j].checkAlive()) { alive++; }
+			}
+		}
+		return alive;
+	}
 	public void provideShip(Ship ship) {
 		this.ship = ship;
 	}
 	public void shoot(Invader i) {
-		Shot shot = new Shot(i.getLocation().getX() + 0.5 * size, i.getLocation().getY(), shotWidth, shotHeight, false, this, ship, canvas);
+		if(ship != null) {
+			Shot shot = new Shot(i.getLocation().getX() + 0.5 * size, i.getLocation().getY(), shotWidth, shotHeight, false, this, ship, canvas);
+		}
 	}
 	
 	public boolean checkCol(int row, int col) {

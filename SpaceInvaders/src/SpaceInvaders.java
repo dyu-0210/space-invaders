@@ -45,11 +45,12 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		
 		
 		Image[] invaderImage1 = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
-		invaders = new InvadersGroup(invaderImage1,9,7,canvas);
+		invaders = new InvadersGroup(invaderImage1,7,9,canvas);
 		running = true;
 		
 		Image shipImage = getImage("ship.png");
-		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, canvas);
+		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, invaders, canvas);
+		invaders.provideShip(ship);
 		t = new Text("", 300,300,canvas); //either game over or you won
 		t.setFontSize(50);
 		
@@ -81,7 +82,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	// Handle the arrow keys by telling the ship to go in the direction of the arrow.
 	public void keyTyped(KeyEvent e)
 	{
-		if ( e.getKeyCode() == KeyEvent.VK_SPACE || 
+		if ( e.getKeyCode() == KeyEvent.VK_SPACE ||
 				 e.getKeyCode() == KeyEvent.VK_UP ) {
 	       ship.shoot();
 			    // insert code to handle press of up arrow or space bar
@@ -89,7 +90,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
 			
 			ship.setDir(-5);
- 
+
 		    // insert code to handle press of left arrow
 
 		} else if ( e.getKeyCode() == KeyEvent.VK_RIGHT ) {
@@ -104,7 +105,7 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	public void keyReleased(KeyEvent e)
 	{
 		keyDown = false;
-		if (e.getKeyCode() == KeyEvent.VK_LEFT || 
+		if (e.getKeyCode() == KeyEvent.VK_LEFT ||
                     e.getKeyCode() == KeyEvent.VK_RIGHT ) {
 			ship.setDir(0);
 		    // insert code to handle key release (optional stopping of base)
@@ -146,8 +147,8 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		}
 	}
 	
-    public static void main(String[] args) { 
-        new SpaceInvaders().startController(WIDTH, HEIGHT); 
+    public static void main(String[] args) {
+        new SpaceInvaders().startController(WIDTH, HEIGHT);
 	}
 	
 }

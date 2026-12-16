@@ -13,6 +13,9 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	private static final int SHIP_WIDTH = 50;
 	private static final int SHIP_HEIGHT = 50;
 	
+	private static final int shotCooldown = 0;
+	private long lastShotTime = 0;
+	
 	private boolean running;
 	
 	private InvadersGroup invaders;
@@ -45,14 +48,15 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		
 		
 		Image[] invaderImage1 = {getImage("invader1.png"),getImage("invader2.png"),getImage("invader3.png"),getImage("invader4.png"),getImage("invader5.png"),getImage("invader6.png"),getImage("invader7.png")};
-		invaders = new InvadersGroup(invaderImage1,7,9,canvas);
+		invaders = new InvadersGroup(invaderImage1,7,9,this, canvas);
 		running = true;
 		
 		Image shipImage = getImage("ship.png");
-		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, invaders, canvas);
+		ship = new Ship(shipImage, SHIP_WIDTH, SHIP_HEIGHT, invaders, this, canvas);
 		invaders.provideShip(ship);
-		t = new Text("", 300,300,canvas); //either game over or you won
+		t = new Text("", 100,300,canvas); //either game over or you won
 		t.setFontSize(50);
+		
 		
 		caption = new Text("click to start game", 300, 300+50, canvas);
 		caption.setColor(Color.WHITE);
@@ -66,6 +70,8 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 		requestFocus();
 		addKeyListener(this);
 		canvas.addKeyListener(this);
+		
+
 		
 	}
 	
@@ -83,9 +89,10 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	public void keyTyped(KeyEvent e)
 	{
 		if(ship.checkAlive()) {
-			if ( e.getKeyCode() == KeyEvent.VK_SPACE ||
-					 e.getKeyCode() == KeyEvent.VK_UP ) {
-		       ship.shoot();
+			if ( e.getKeyCode() == KeyEvent.VK_SPACE ||e.getKeyCode() == KeyEvent.VK_UP ) {
+				long now = System.currentTimeMillis();
+				if(now - lastShotTime > shotCooldown) ship.shoot();
+				lastShotTime = now;
 				    // insert code to handle press of up arrow or space bar
 				}
 			else if (e.getKeyCode() == KeyEvent.VK_LEFT ) {
@@ -117,10 +124,10 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	// Handle the pressing of the key the same as typing.
 	public void keyPressed(KeyEvent e)
 	{
-		if(running && invaders.getNumAlive() == 0) {
+		/*if(running && invaders.getNumAlive() == 0) {
 			gameOver();
 			return;
-		}
+		}*/
 		if (!keyDown)
 		{
 			keyTyped(e);
@@ -132,11 +139,13 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 	public void gameOver() {
 		if(running) {
 			running = false;
+			ship.hide();
 			black.show();
 			black.sendToFront();
 			
 			if(invaders.getNumAlive() > 0) {
-				t.setText("YOU LOST. score: " + invaders.getNumAlive() + "/" + invaders.getNumInvaders());
+				int score = invaders.getNumInvaders() - invaders.getNumAlive();
+				t.setText("YOU LOST. score: " + score + "/" + invaders.getNumInvaders());
 			} else {
 				t.setText("YOU WON.");
 			}
@@ -147,6 +156,10 @@ public class SpaceInvaders extends WindowController implements KeyListener {
 			caption.show();
 			caption.sendToFront();
 		}
+	}
+	
+	public boolean isRunning() {
+		return running;
 	}
 	
     public static void main(String[] args) {

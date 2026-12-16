@@ -13,16 +13,16 @@ public class Ship extends ActiveObject implements Shootable {
 	private int shotHeight = 17;
 	private double shipWidth;
 	private double shipHeight;
+	private SpaceInvaders game;
 	
-	
-	public Ship(Image i, double width, double height, InvadersGroup invaders, DrawingCanvas canvas) {
+	public Ship(Image i, double width, double height, InvadersGroup invaders, SpaceInvaders game, DrawingCanvas canvas) {
 		this.invaders = invaders;
 		this.canvas = canvas;
+		this.game = game;
 		this.shipWidth = width;
 		this.shipHeight = height;
 		ship = new VisibleImage(i, canvas.getWidth()/2, canvas.getHeight()-100, width, height, canvas);
 		start();
-	
 	}
 	
 	public Location move(double x) {
@@ -47,7 +47,10 @@ public class Ship extends ActiveObject implements Shootable {
 	
 	public void getHit() {
 		alive = false;
-		ship.removeFromCanvas();
+		try {
+	        ship.removeFromCanvas();
+	    } catch(IllegalStateException e) {
+	    }
 	}
 	
 	public boolean checkAlive() {
@@ -68,14 +71,24 @@ public class Ship extends ActiveObject implements Shootable {
 	}
 	
 	public void shoot() {
-		shot = new Shot(ship.getX() + 0.5 * ship.getWidth(), ship.getY(), shotWidth, shotHeight, true, invaders, this, canvas);
+		if(game.isRunning()) {
+			shot = new Shot(ship.getX() + 0.5 * ship.getWidth(), ship.getY(), shotWidth, shotHeight, true, invaders, this, canvas);
+		}
+	}
+	
+	public void hide() {
+		ship.hide();
 	}
 	
 	public void run() {
-		while(alive) {
-			move(dir);
-			ship.sendToFront();
-			pause(10);
+		while(game.isRunning()) {
+			if(alive) {
+				move(dir);
+				ship.sendToFront();
+				pause(10);
+			} else {
+				game.gameOver();
+			}
 		}
 	}
 }

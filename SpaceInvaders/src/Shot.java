@@ -45,13 +45,13 @@ public class Shot extends ActiveObject {
 				s.move(0,-10);
 				y -= 10;
 				if (s.getY() + height < 0) {
-					s.removeFromCanvas();
+					s.hide();
 					break;
 				}
 				Invader i = invaders.overlaps(this);
 				if(i!=null) {
 					i.getHit();
-					s.removeFromCanvas();
+					s.hide();
 					break;
 				}
 			} else {
@@ -60,7 +60,7 @@ public class Shot extends ActiveObject {
 				
 				if(ship != null && ship.overlaps(this)) {
 					ship.getHit();
-					s.removeFromCanvas();
+					s.hide();
 				}
 				
 				//to-do: make the alien shots able to hit the ship

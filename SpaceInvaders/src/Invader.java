@@ -36,11 +36,19 @@ public class Invader {
 	
 	public void getHit() {
 		alive = false;
-		invader.removeFromCanvas();
+		invader.hide();
 	}
 	
 	public Location getLocation() {
 		return invader.getLocation();
+	}
+	
+	public void removeFromCanvas() {
+		try{
+			invader.removeFromCanvas();
+		} catch(IllegalStateException e) {
+			
+		}
 	}
 	
 	public boolean checkAlive() {

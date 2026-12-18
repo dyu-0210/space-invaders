@@ -1,7 +1,7 @@
 import java.awt.Image;
 import objectdraw.*;
 
-public class Ship extends ActiveObject implements Shootable {
+public class Ship extends ActiveObject {
 	
 	private VisibleImage ship;
 	private boolean alive = true;
@@ -9,8 +9,8 @@ public class Ship extends ActiveObject implements Shootable {
 	private Shot shot;
 	private InvadersGroup invaders;
 	private double dir;
-	private int shotWidth = 3;
-	private int shotHeight = 17;
+	private int shotWidth = 4;
+	private int shotHeight = 15;
 	private double shipWidth;
 	private double shipHeight;
 	private SpaceInvaders game;
@@ -49,7 +49,7 @@ public class Ship extends ActiveObject implements Shootable {
 		alive = false;
 		try {
 	        ship.removeFromCanvas();
-	    } catch(IllegalStateException e) {
+	    } catch(IllegalStateException e) { //in earlier versions removeFromCanvas() was not working. Kept in to be safe
 	    }
 	}
 	
@@ -57,7 +57,7 @@ public class Ship extends ActiveObject implements Shootable {
 		return alive;
 	}
 	
-	public boolean overlaps(Shot shot) {
+	public boolean overlaps(Shot shot) { //check if a shot overlaps a ship
 		if(this.checkAlive()) {
 			double x = ship.getX();
 			double y = ship.getY();
@@ -80,14 +80,18 @@ public class Ship extends ActiveObject implements Shootable {
 		ship.hide();
 	}
 	
+	public void show() {
+		ship.show();
+	}
+	
 	public void run() {
 		while(game.isRunning()) {
 			if(alive) {
 				move(dir);
 				ship.sendToFront();
-				pause(10);
+				pause(4);
 			} else {
-				game.gameOver();
+				game.gameOver(); //game over if the ship is dead
 			}
 		}
 	}

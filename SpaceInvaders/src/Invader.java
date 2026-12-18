@@ -15,6 +15,13 @@ public class Invader {
 		
 	}
 	
+	public void hide() {
+		invader.hide();
+	}
+	
+	public void show() {
+		invader.show();
+	}
 	public Location move(double x, int y) {
 		if(alive) {
 			if(y%10 != 0) {
@@ -34,7 +41,7 @@ public class Invader {
 		this.dir = dir;
 	}
 	
-	public void getHit() {
+	public void getHit() { //temporarily hide, wipe all invaders at gameOver()
 		alive = false;
 		invader.hide();
 	}
@@ -45,7 +52,7 @@ public class Invader {
 	
 	public void removeFromCanvas() {
 		try{
-			invader.removeFromCanvas();
+			invader.removeFromCanvas(); //sometimes did not work during testing
 		} catch(IllegalStateException e) {
 			
 		}

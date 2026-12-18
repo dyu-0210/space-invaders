@@ -8,8 +8,8 @@ public class InvadersGroup extends ActiveObject {
 	private int cols;
 	private int size = 40;
 	private int count = 1;
-	private int shotWidth = 3;
-	private int shotHeight = 17;
+	private int shotWidth = 4;
+	private int shotHeight = 15;
 	private SpaceInvaders game;
 
 	Invader[][] invaders;
@@ -24,17 +24,32 @@ public class InvadersGroup extends ActiveObject {
 		
 		for(int i = 0; i<rows; i++) {
 			for(int j = 0; j<cols; j++) {
-				invaders[i][j] = new Invader(images[i],(size+5)*j,(size+5)*i,size,size,canvas);
+				invaders[i][j] = new Invader(images[i],(size+9)*j,(size+10)*i,size,size,canvas);
 			}
 		}
 		start();
 	}
 	
-	public void moveInvader(Invader i) {
-		i.move(size+4, count);
+	public void hide() {
+		for(int i = 0; i<rows; i++) {
+			for(int j = 0; j<cols; j++) {
+				invaders[i][j].hide();
+			}
+		}
 	}
 	
-	public Invader overlaps(Shot shot) {
+	public void show() {
+		for(int i = 0; i<rows; i++) {
+			for(int j = 0; j<cols; j++) {
+				invaders[i][j].show();
+			}
+		}
+	}
+	public void moveInvader(Invader i) {
+		i.move(size, count);
+	}
+	
+	public Invader overlaps(Shot shot) { //check that shot overlaps an invader, returns which invader that is (if any)
 		for(int i = 0; i<rows; i++) {
 			for(int j = 0; j<cols; j++) {
 				if(invaders[i][j].checkAlive()) {
@@ -51,11 +66,11 @@ public class InvadersGroup extends ActiveObject {
 		}
 		return null;
 	}
-	public int getNumInvaders() {
+	public int getNumInvaders() { //used in calculating score
 		return rows*cols;
 	}
 
-	public int getNumAlive() {
+	public int getNumAlive() { //used in calculating score
 		int alive = 0;
 		for(int i = 0; i < rows; i++) {
 			for(int j = 0; j < cols; j++) {
@@ -64,16 +79,16 @@ public class InvadersGroup extends ActiveObject {
 		}
 		return alive;
 	}
-	public void provideShip(Ship ship) {
+	public void provideShip(Ship ship) { //feed the ship into the invaders later in begin() since the invaders are made first
 		this.ship = ship;
 	}
 	public void shoot(Invader i) {
-		if(ship != null && ship.checkAlive() && game.isRunning()) {
+		if(i.checkAlive() && ship != null && ship.checkAlive() && game.isRunning()) {
 			Shot shot = new Shot(i.getLocation().getX() + 0.5 * size, i.getLocation().getY(), shotWidth, shotHeight, false, this, ship, canvas);
 		}
 	}
 	
-	public boolean checkCol(int row, int col) {
+	public boolean checkCol(int row, int col) { //ensure that the invaders only shoot if there is not another invader diorectly in front
 		if(!invaders[row][col].checkAlive()) return false;
 		for(int i = row + 1; i<invaders.length; i++) { //not last row originally
 			if(invaders[i][col].checkAlive()) return false;
@@ -81,17 +96,26 @@ public class InvadersGroup extends ActiveObject {
 		return true;
 	}
 	
+	public void kill() {
+		for(int i = 0; i < rows; i ++) {	
+			for(int j = 0; j < cols; j++) {
+				invaders[i][j].getHit();
+				invaders[i][j].removeFromCanvas();
+					
+			}
+		}
+	}
 	public void run() {
-		while(true) {
+		while(game.isRunning()) {
 			boolean pastBottom = false;
 			for(int i = 0; i < rows; i ++) {	
 				for(int j = 0; j < cols; j++) {
 					moveInvader(invaders[i][j]);
 					if(ship!=null && invaders[i][j].getLocation().getY() >= ship.getLocation().getY()) {
-						pastBottom = true;
+						pastBottom = true; //check if invaders make it to the "bottom"
 					}
 					double chance = Math.random();
-					if(chance>0.925 && checkCol(i,j)) {
+					if(chance>0.925 && checkCol(i,j)) { //shoots sometimes
 						shoot(invaders[i][j]);
 					}
 				}
@@ -100,14 +124,8 @@ public class InvadersGroup extends ActiveObject {
 		
 			pause(Math.max(750-5*count, 200)); //invaders get faster as they move downwards
 			
-			if(getNumAlive() <= 0 || pastBottom) {
+			if(getNumAlive() <= 0 || pastBottom) { //game over if invaders make it to bottom or they all die
 				game.gameOver();
-				for(int i = 0; i < rows; i ++) {	
-					for(int j = 0; j < cols; j++) {
-						invaders[i][j].removeFromCanvas();
-							
-					}
-				}
 				break;
 			}
 		}
